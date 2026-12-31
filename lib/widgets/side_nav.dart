@@ -6,7 +6,6 @@ class SideNav extends StatelessWidget {
 
   const SideNav({
     super.key,
-    required this.currentRoute,
   });
 
   @override
