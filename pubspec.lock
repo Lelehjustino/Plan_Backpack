@@ -776,6 +776,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.1.0"
+  mysql1:
+    dependency: "direct main"
+    description:
+      name: mysql1
+      sha256: "826b51da4e10a08849a9a242ba78459aab8edbe75d3347a8d9090055ef2a59a7"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.23.0"
   mysql_client:
     dependency: "direct main"
     description:

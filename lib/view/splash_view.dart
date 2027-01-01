@@ -27,11 +27,16 @@ class _SplashViewState extends State<SplashView> {
 
     if (informacoesController.idUsuario.value.isNotEmpty){
       // carregar informações do usuário
+      await carregarInformacoesGeraisUsuario();
       Get.offNamed('/minha_mochila');
     } else {
       // usuário não logado, redirecionar para a tela de login ou perfil
       Get.offNamed('/meu_perfil');
     }
+  }
+
+  Future<void> carregarInformacoesGeraisUsuario() async {
+    await informacoesController.carregarInformacoesGerais(informacoesController.idUsuario.value);
   }
 
   @override

@@ -42,6 +42,19 @@ class InformacoesGeraisController extends GetxController {
     idUsuario.value = id;
   }
 
+  // Carregar informações gerais do usuário
+  Future<void> carregarInformacoesGerais(String idUsuario) async {
+    carregando.value = true;
+
+    try {
+      // fazer chamada à API para buscar informações gerais do usuário
+    } catch (e) {
+      print('Erro ao carregar informações gerais: $e');
+    } finally {
+      carregando.value = false;
+    }
+  }
+
   @override
   void onClose() {
     super.onClose();
