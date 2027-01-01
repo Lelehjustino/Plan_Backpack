@@ -60,6 +60,11 @@ class SideNav extends StatelessWidget {
               ),
               children: [
                 minhaMochilaPage(currentRoute, colorScheme),
+                manutencaoDaMochilaPage(currentRoute, colorScheme),
+                riscosDaMinhaRegiaoPage(currentRoute, colorScheme),
+                orcamentoInteligentePage(currentRoute, colorScheme),
+                meuPerfilPage(currentRoute, colorScheme),
+                monteSuaMochilaPage(currentRoute, colorScheme),
               ],
             ),
           ),
@@ -109,9 +114,178 @@ class SideNav extends StatelessWidget {
       ),
       onTap: () {
         Get.back();
-
         if (currentRoute != '/minha_mochila') {
           Get.offNamed('/minha_mochila');
+        }
+      },
+    );
+  }
+
+  // MANUTENÇÃO DA MOCHILA
+  Widget manutencaoDaMochilaPage(
+    String? currentRoute,
+    ColorScheme colorScheme,
+  ) {
+    return ListTile(
+      leading: Icon(
+        Icons.build_outlined,
+        color: currentRoute == '/manutencao_da_mochila'
+            ? colorScheme.onPrimary
+            : colorScheme.onSurface,
+      ),
+      title: Text(
+        'Manutenção da Mochila',
+        style: TextStyle(
+          color: currentRoute == '/manutencao_da_mochila'
+              ? colorScheme.onPrimary
+              : colorScheme.onSurface,
+        ),
+      ),
+      selected: currentRoute == '/manutencao_da_mochila',
+      selectedTileColor: colorScheme.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      onTap: () {
+        Get.back();
+        if (currentRoute != '/manutencao_da_mochila') {
+          Get.offNamed('/manutencao_da_mochila');
+        }
+      },
+    );
+  }
+
+  // RISCOS DA MINHA REGIÃO
+  Widget riscosDaMinhaRegiaoPage(
+    String? currentRoute,
+    ColorScheme colorScheme,
+  ) {
+    return ListTile(
+      leading: Icon(
+        Icons.warning_amber_outlined,
+        color: currentRoute == '/riscos_da_minha_regiao'
+            ? colorScheme.onPrimary
+            : colorScheme.onSurface,
+      ),
+      title: Text(
+        'Riscos da Minha Região',
+        style: TextStyle(
+          color: currentRoute == '/riscos_da_minha_regiao'
+              ? colorScheme.onPrimary
+              : colorScheme.onSurface,
+        ),
+      ),
+      selected: currentRoute == '/riscos_da_minha_regiao',
+      selectedTileColor: colorScheme.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      onTap: () {
+        Get.back();
+        if (currentRoute != '/riscos_da_minha_regiao') {
+          Get.offNamed('/riscos_da_minha_regiao');
+        }
+      },
+    );
+  }
+
+  // ORÇAMENTO INTELIGENTE
+  Widget orcamentoInteligentePage(
+    String? currentRoute,
+    ColorScheme colorScheme,
+  ) {
+    return ListTile(
+      leading: Icon(
+        Icons.account_balance_wallet_outlined,
+        color: currentRoute == '/orcamento_inteligente'
+            ? colorScheme.onPrimary
+            : colorScheme.onSurface,
+      ),
+      title: Text(
+        'Orçamento Inteligente',
+        style: TextStyle(
+          color: currentRoute == '/orcamento_inteligente'
+              ? colorScheme.onPrimary
+              : colorScheme.onSurface,
+        ),
+      ),
+      selected: currentRoute == '/orcamento_inteligente',
+      selectedTileColor: colorScheme.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      onTap: () {
+        Get.back();
+        if (currentRoute != '/orcamento_inteligente') {
+          Get.offNamed('/orcamento_inteligente');
+        }
+      },
+    );
+  }
+
+  // MEU PERFIL
+  Widget meuPerfilPage(
+    String? currentRoute,
+    ColorScheme colorScheme,
+  ) {
+    return ListTile(
+      leading: Icon(
+        Icons.person_outline,
+        color: currentRoute == '/meu_perfil'
+            ? colorScheme.onPrimary
+            : colorScheme.onSurface,
+      ),
+      title: Text(
+        'Meu Perfil',
+        style: TextStyle(
+          color: currentRoute == '/meu_perfil'
+              ? colorScheme.onPrimary
+              : colorScheme.onSurface,
+        ),
+      ),
+      selected: currentRoute == '/meu_perfil',
+      selectedTileColor: colorScheme.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      onTap: () {
+        Get.back();
+        if (currentRoute != '/meu_perfil') {
+          Get.offNamed('/meu_perfil');
+        }
+      },
+    );
+  }
+
+  // MONTE SUA MOCHILA
+  Widget monteSuaMochilaPage(
+    String? currentRoute,
+    ColorScheme colorScheme,
+  ) {
+    return ListTile(
+      leading: Icon(
+        Icons.add_box_outlined,
+        color: currentRoute == '/monte_sua_mochila'
+            ? colorScheme.onPrimary
+            : colorScheme.onSurface,
+      ),
+      title: Text(
+        'Monte sua Mochila',
+        style: TextStyle(
+          color: currentRoute == '/monte_sua_mochila'
+              ? colorScheme.onPrimary
+              : colorScheme.onSurface,
+        ),
+      ),
+      selected: currentRoute == '/monte_sua_mochila',
+      selectedTileColor: colorScheme.primary,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      onTap: () {
+        Get.back();
+        if (currentRoute != '/monte_sua_mochila') {
+          Get.offNamed('/monte_sua_mochila');
         }
       },
     );

@@ -5,8 +5,20 @@ import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_instance/src/extension_instance.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:get/get_navigation/src/routes/get_route.dart';
+import 'package:plan_b_ackpack/controller/informacoes_gerais_controller.dart';
+import 'package:plan_b_ackpack/controller/views/manutencao_da_mochila_controller.dart';
+import 'package:plan_b_ackpack/controller/views/meu_perfil_controller.dart';
 import 'package:plan_b_ackpack/controller/views/minha_mochila_view_controller.dart';
+import 'package:plan_b_ackpack/controller/views/monte_sua_mochila_controller.dart';
+import 'package:plan_b_ackpack/controller/views/orcamento_inteligente_controller.dart';
+import 'package:plan_b_ackpack/controller/views/riscos_da_minha_regiao_controller.dart';
+import 'package:plan_b_ackpack/view/manutencao_da_mochila_view.dart';
+import 'package:plan_b_ackpack/view/meu_perfil_view.dart';
 import 'package:plan_b_ackpack/view/minha_mochila_view.dart';
+import 'package:plan_b_ackpack/view/monte_sua_mochila_view.dart';
+import 'package:plan_b_ackpack/view/orcamento_inteligente_view.dart';
+import 'package:plan_b_ackpack/view/riscos_da_minha_regiao_view.dart';
+import 'package:plan_b_ackpack/view/splash_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -21,7 +33,13 @@ void main() async {
 
   // Controllers 
   // Get.put(ConnectivityController(), permanent: true); // UDP monitoring — deve ser o PRIMEIRO
-  Get.put(MinhaMochilaViewController(), permanent: true); 
+  Get.put(InformacoesGeraisController(), permanent: true);
+  Get.put(MinhaMochilaViewController(), permanent: true);
+  Get.put(ManutencaoDaMochilaViewController(), permanent: true);
+  Get.put(RiscosDaMinhaRegiaoViewController(), permanent: true); 
+  Get.put(OrcamentoInteligenteViewController(), permanent: true); 
+  Get.put(MeuPerfilViewController(), permanent: true); 
+  Get.put(MonteSuaMochilaViewController(), permanent: true); 
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
@@ -88,10 +106,16 @@ class _AppState extends State<App> {
               outlineVariant: const Color.fromRGBO(55, 55, 55, 0.843),
             ),
       ),
-      initialRoute: '/minha_mochila',
+      initialRoute: '/splash',
 
       getPages: [
         GetPage(name: '/minha_mochila', page: () => MinhaMochilaView(),),
+        GetPage(name: '/manutencao_da_mochila', page: () => ManutencaoDaMochilaView(),),
+        GetPage(name: '/riscos_da_minha_regiao', page: () => RiscosDaMinhaRegiaoView(),),
+        GetPage(name: '/orcamento_inteligente', page: () => OrcamentoInteligenteView(),),
+        GetPage(name: '/meu_perfil', page: () => MeuPerfilView(),),
+        GetPage(name: '/monte_sua_mochila', page: () => MonteSuaMochilaView(),),
+        GetPage(name: '/splash', page: () => SplashView(),),
       ],
     );
   }

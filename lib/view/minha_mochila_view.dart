@@ -1,11 +1,23 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:plan_b_ackpack/controller/views/minha_mochila_view_controller.dart';
 import 'package:plan_b_ackpack/widgets/side_nav.dart';
 
-
-class MinhaMochilaView extends StatelessWidget {
+class MinhaMochilaView extends StatefulWidget {
   const MinhaMochilaView({super.key});
+
+  @override
+  State<MinhaMochilaView> createState() => _MinhaMochilaViewState();
+}
+
+class _MinhaMochilaViewState extends State<MinhaMochilaView> {
+
+  final MinhaMochilaViewController minhaMochilaViewController = Get.find<MinhaMochilaViewController>();
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +31,7 @@ class MinhaMochilaView extends StatelessWidget {
       ),
 
       appBar: AppBar(
-        title: Text('Minha Mochila'),
+        title: const Text('Minha Mochila'),
         backgroundColor: colorScheme.primary,
         foregroundColor: colorScheme.onPrimary,
       ),

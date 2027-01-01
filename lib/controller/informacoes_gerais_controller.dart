@@ -1,20 +1,49 @@
+
 import 'package:flutter/material.dart';
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
-import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:get/get.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../data/api_data.dart';
 
 class InformacoesGeraisController extends GetxController {
   RxList<dynamic> lista = <dynamic>[].obs;
-  RxBool bool = false.obs;
-  RxString String = "".obs;
-  final TextEditingController textoCupomAvulsoController = TextEditingController();
+  RxBool carregando = false.obs;
+
+  RxString idUsuario = ''.obs;
 
   @override
   void onInit() {
-    carregarTudo();
     super.onInit();
+    carregarTudo();
   }
 
   Future<void> carregarTudo() async {
-    // Implement your logic to load data here
+    carregando.value = true;
+
+    await buscarIdUsuario();
+
+    // Aqui você pode adicionar outras chamadas de API ou lógica de carregamento de dados
+
+    carregando.value = false;
+  }
+
+  // Buscar ID salvo
+  Future<void> buscarIdUsuario() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    idUsuario.value = prefs.getString('idUsuario') ?? '';
+  }
+
+  // Salvar ID do usuário
+  Future<void> salvarIdUsuario(String id) async {
+    final prefs = await SharedPreferences.getInstance();
+
+    await prefs.setString('idUsuario', id);
+    idUsuario.value = id;
+  }
+
+  @override
+  void onClose() {
+    super.onClose();
   }
 }
