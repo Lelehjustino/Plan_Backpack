@@ -42,7 +42,7 @@ Entre os riscos considerados estão:
 - Ondas de calor.
 - Interrupções de energia elétrica.
 
-As recomendações devem considerar informações de fontes oficiais de proteção e Defesa Civil.
+As recomendações consideram informações de fontes oficiais de proteção e Defesa Civil.
 
 ### 4. Orçamento Inteligente
 Ajuda o usuário a organizar suas compras de acordo com sua capacidade financeira.
